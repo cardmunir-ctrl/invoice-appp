@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Kekinian</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --border: #dee2e6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px 0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .invoice-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .invoice-title h2 {
+            color: var(--primary);
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        
+        .invoice-info {
+            text-align: right;
+        }
+        
+        .invoice-info p {
+            margin-bottom: 5px;
+        }
+        
+        .company-info, .client-info {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--success);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-item {
+            margin-bottom: 10px;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .info-value {
+            font-size: 16px;
+        }
+        
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        
+        .items-table th {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        .items-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .items-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .items-table tr:hover {
+            background-color: #e9ecef;
+        }
+        
+        .text-right {
+            text-align: right;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .totals-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 30px;
+        }
+        
+        .totals-table {
+            width: 300px;
+            border-collapse: collapse;
+        }
+        
+        .totals-table td {
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .totals-table tr:last-child {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+        }
+        
+        .notes-section {
+            margin-bottom: 30px;
+        }
+        
+        .notes-box {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--success);
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-print {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-print:hover {
+            background-color: var(--secondary);
+        }
+        
+        .btn-download {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-download:hover {
+            background-color: #38b2d6;
+        }
+        
+        .btn-email {
+            background-color: #ff6b6b;
+            color: white;
+        }
+        
+        .btn-email:hover {
+            background-color: #ff5252;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .invoice-header {
+                flex-direction: column;
+            }
+            
+            .invoice-info {
+                text-align: left;
+            }
+            
+            .totals-section {
+                justify-content: flex-start;
+            }
+            
+            .items-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        /* Form styling */
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                    <h1>Invoice Kekinian</h1>
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" id="btnNewInvoice">
+                        <i class="fas fa-plus"></i> Invoice Baru
+                    </button>
+                    <button class="btn btn-primary" id="btnSaveInvoice">
+                        <i class="fas fa-save"></i> Simpan
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" data-tab="form">Buat Invoice</div>
+            <div class="tab" data-tab="preview">Preview Invoice</div>
+        </div>
+        
+        <div class="tab-content active" id="form-tab">
+            <div class="form-container">
+                <div class="form-group">
+                    <h2 class="section-title">Informasi Perusahaan</h2>
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label">Nama Perusahaan</label>
+                            <input type="text" class="form-control" id="companyName" value="PT. Contoh Digital">
+                        </div>
+                        <div>
+                            <label class="form-label">Alamat</label>
+                            <input type="text" class="form-control" id="companyAddress" value="Jl. Teknologi No. 123, Jakarta">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="companyEmail" value="info@contohdigital.com">
+                        </div>
+                        <div>
+                            <label class="form-label">Telepon</label>
+                            <input type="text" class="form-control" id="companyPhone" value="+62 21 1234 5678">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <h2 class="section-title">Informasi Klien</h2>
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label">Nama Klien</label>
+                            <input type="text" class="form-control" id="clientName" value="PT. Klien Terhormat">
+                        </div>
+                        <div>
+                            <label class="form-label">Alamat Klien</label>
+                            <input type="text" class="form-control" id="clientAddress" value="Jl. Bisnis No. 456, Jakarta">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label">Email Klien</label>
+                            <input type="email" class="form-control" id="clientEmail" value="purchasing@klien.com">
+                        </div>
+                        <div>
+                            <label class="form-label">Telepon Klien</label>
+                            <input type="text" class="form-control" id="clientPhone" value="+62 21 8765 4321">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <h2 class="section-title">Detail Invoice</h2>
+                    <div class="form-row">
+                        <div>
+                            <label class="form-label">Nomor Invoice</label>
+                            <input type="text" class="form-control" id="invoiceNumber" value="INV-2023-001">
+                        </div>
+                        <div>
+                            <label class="form-label">Tanggal Invoice</label>
+                            <input type="date" class="form-control" id="invoiceDate" value="2023-10-15">
+                        </div>
+                        <div>
+                            <label class="form-label">Tanggal Jatuh Tempo</label>
+                            <input type="date" class="form-control" id="dueDate" value="2023-11-15">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <h2 class="section-title">Item Barang/Jasa</h2>
+                    <table class="items-table" id="itemsTable">
+                        <thead>
+                            <tr>
+                                <th width="40%">Deskripsi</th>
+                                <th width="15%">Kuantitas</th>
+                                <th width="15%">Harga</th>
+                                <th width="20%">Jumlah</th>
+                                <th width="10%">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="itemsBody">
+                            <tr>
+                                <td><input type="text" class="form-control item-desc" value="Pengembangan Website"></td>
+                                <td><input type="number" class="form-control item-qty" value="1" min="1"></td>
+                                <td><input type="number" class="form-control item-price" value="5000000" min="0"></td>
+                                <td class="item-total">5,000,000</td>
+                                <td class="text-center"><button class="btn btn-secondary btn-sm" onclick="removeItem(this)"><i class="fas fa-trash"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="text" class="form-control item-desc" value="Desain UI/UX"></td>
+                                <td><input type="number" class="form-control item-qty" value="1" min="1"></td>
+                                <td><input type="number" class="form-control item-price" value="2500000" min="0"></td>
+                                <td class="item-total">2,500,000</td>
+                                <td class="text-center"><button class="btn btn-secondary btn-sm" onclick="removeItem(this)"><i class="fas fa-trash"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <button class="btn btn-secondary" id="btnAddItem">
+                        <i class="fas fa-plus"></i> Tambah Item
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <h2 class="section-title">Catatan</h2>
+                    <textarea class="form-control" id="invoiceNotes" rows="4">Pembayaran dapat dilakukan melalui transfer bank ke:
+Bank: BCA
+No. Rekening: 123-456-7890
+Atas Nama: PT. Contoh Digital
+
+Terima kasih atas kerjasamanya.</textarea>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tab-content" id="preview-tab">
+            <div class="invoice-container">
+                <div class="invoice-header">
+                    <div class="invoice-title">
+                        <h2>INVOICE</h2>
+                        <p id="previewInvoiceNumber">INV-2023-001</p>
+                    </div>
+                    <div class="invoice-info">
+                        <p><span class="info-label">Tanggal:</span> <span id="previewInvoiceDate">15 Oktober 2023</span></p>
+                        <p><span class="info-label">Jatuh Tempo:</span> <span id="previewDueDate">15 November 2023</span></p>
+                    </div>
+                </div>
+                
+                <div class="info-grid">
+                    <div class="company-info">
+                        <h3 class="section-title">Dari:</h3>
+                        <div class="info-item">
+                            <div class="info-label">Nama Perusahaan</div>
+                            <div class="info-value" id="previewCompanyName">PT. Contoh Digital</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Alamat</div>
+                            <div class="info-value" id="previewCompanyAddress">Jl. Teknologi No. 123, Jakarta</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Email</div>
+                            <div class="info-value" id="previewCompanyEmail">info@contohdigital.com</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Telepon</div>
+                            <div class="info-value" id="previewCompanyPhone">+62 21 1234 5678</div>
+                        </div>
+                    </div>
+                    
+                    <div class="client-info">
+                        <h3 class="section-title">Kepada:</h3>
+                        <div class="info-item">
+                            <div class="info-label">Nama Klien</div>
+                            <div class="info-value" id="previewClientName">PT. Klien Terhormat</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Alamat</div>
+                            <div class="info-value" id="previewClientAddress">Jl. Bisnis No. 456, Jakarta</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Email</div>
+                            <div class="info-value" id="previewClientEmail">purchasing@klien.com</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Telepon</div>
+                            <div class="info-value" id="previewClientPhone">+62 21 8765 4321</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <table class="items-table">
+                    <thead>
+                        <tr>
+                            <th width="50%">Deskripsi</th>
+                            <th width="15%">Kuantitas</th>
+                            <th width="15%">Harga</th>
+                            <th width="20%">Jumlah</th>
+                        </tr>
+                    </thead>
+                    <tbody id="previewItemsBody">
+                        <!-- Items akan diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+                
+                <div class="totals-section">
+                    <table class="totals-table">
+                        <tr>
+                            <td>Subtotal</td>
+                            <td class="text-right" id="previewSubtotal">7,500,000</td>
+                        </tr>
+                        <tr>
+                            <td>Pajak (10%)</td>
+                            <td class="text-right" id="previewTax">750,000</td>
+                        </tr>
+                        <tr>
+                            <td>Total</td>
+                            <td class="text-right" id="previewTotal">8,250,000</td>
+                        </tr>
+                    </table>
+                </div>
+                
+                <div class="notes-section">
+                    <h3 class="section-title">Catatan</h3>
+                    <div class="notes-box" id="previewNotes">
+                        Pembayaran dapat dilakukan melalui transfer bank ke:
+                        Bank: BCA
+                        No. Rekening: 123-456-7890
+                        Atas Nama: PT. Contoh Digital
+
+                        Terima kasih atas kerjasamanya.
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-print" id="btnPrint">
+                        <i class="fas fa-print"></i> Cetak
+                    </button>
+                    <button class="btn btn-download" id="btnDownload">
+                        <i class="fas fa-download"></i> Unduh PDF
+                    </button>
+                    <button class="btn btn-email" id="btnEmail">
+                        <i class="fas fa-envelope"></i> Kirim Email
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 Invoice Kekinian - Aplikasi Invoice Modern</p>
+        </footer>
+    </div>
+
+    <script>
+        // Format angka ke Rupiah
+        function formatRupiah(angka) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(angka);
+        }
+        
+        // Hitung total untuk setiap item
+        function calculateItemTotal() {
+            const rows = document.querySelectorAll('#itemsBody tr');
+            rows.forEach(row => {
+                const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
+                const price = parseFloat(row.querySelector('.item-price').value) || 0;
+                const total = qty * price;
+                row.querySelector('.item-total').textContent = formatRupiah(total);
+            });
+            updatePreview();
+        }
+        
+        // Tambah item baru
+        document.getElementById('btnAddItem').addEventListener('click', function() {
+            const tbody = document.getElementById('itemsBody');
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td><input type="text" class="form-control item-desc" placeholder="Deskripsi item"></td>
+                <td><input type="number" class="form-control item-qty" value="1" min="1"></td>
+                <td><input type="number" class="form-control item-price" value="0" min="0"></td>
+                <td class="item-total">0</td>
+                <td class="text-center"><button class="btn btn-secondary btn-sm" onclick="removeItem(this)"><i class="fas fa-trash"></i></button></td>
+            `;
+            tbody.appendChild(newRow);
+            
+            // Tambah event listener untuk input baru
+            newRow.querySelector('.item-qty').addEventListener('input', calculateItemTotal);
+            newRow.querySelector('.item-price').addEventListener('input', calculateItemTotal);
+        });
+        
+        // Hapus item
+        function removeItem(button) {
+            const row = button.closest('tr');
+            row.remove();
+            calculateItemTotal();
+        }
+        
+        // Update preview
+        function updatePreview() {
+            // Update informasi perusahaan
+            document.getElementById('previewCompanyName').textContent = document.getElementById('companyName').value;
+            document.getElementById('previewCompanyAddress').textContent = document.getElementById('companyAddress').value;
+            document.getElementById('previewCompanyEmail').textContent = document.getElementById('companyEmail').value;
+            document.getElementById('previewCompanyPhone').textContent = document.getElementById('companyPhone').value;
+            
+            // Update informasi klien
+            document.getElementById('previewClientName').textContent = document.getElementById('clientName').value;
+            document.getElementById('previewClientAddress').textContent = document.getElementById('clientAddress').value;
+            document.getElementById('previewClientEmail').textContent = document.getElementById('clientEmail').value;
+            document.getElementById('previewClientPhone').textContent = document.getElementById('clientPhone').value;
+            
+            // Update detail invoice
+            document.getElementById('previewInvoiceNumber').textContent = document.getElementById('invoiceNumber').value;
+            
+            const invoiceDate = new Date(document.getElementById('invoiceDate').value);
+            document.getElementById('previewInvoiceDate').textContent = invoiceDate.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            
+            const dueDate = new Date(document.getElementById('dueDate').value);
+            document.getElementById('previewDueDate').textContent = dueDate.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            
+            // Update items
+            const previewItemsBody = document.getElementById('previewItemsBody');
+            previewItemsBody.innerHTML = '';
+            
+            const itemsRows = document.querySelectorAll('#itemsBody tr');
+            let subtotal = 0;
+            
+            itemsRows.forEach(row => {
+                const desc = row.querySelector('.item-desc').value;
+                const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
+                const price = parseFloat(row.querySelector('.item-price').value) || 0;
+                const total = qty * price;
+                subtotal += total;
+                
+                const newRow = document.createElement('tr');
+                newRow.innerHTML = `
+                    <td>${desc}</td>
+                    <td>${qty}</td>
+                    <td>${formatRupiah(price)}</td>
+                    <td>${formatRupiah(total)}</td>
+                `;
+                previewItemsBody.appendChild(newRow);
+            });
+            
+            // Update total
+            const tax = subtotal * 0.1; // 10% pajak
+            const total = subtotal + tax;
+            
+            document.getElementById('previewSubtotal').textContent = formatRupiah(subtotal);
+            document.getElementById('previewTax').textContent = formatRupiah(tax);
+            document.getElementById('previewTotal').textContent = formatRupiah(total);
+            
+            // Update catatan
+            document.getElementById('previewNotes').textContent = document.getElementById('invoiceNotes').value;
+        }
+        
+        // Tab functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Show corresponding content
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+                
+                // Update preview when switching to preview tab
+                if (tabId === 'preview') {
+                    updatePreview();
+                }
+            });
+        });
+        
+        // Simpan invoice
+        document.getElementById('btnSaveInvoice').addEventListener('click', function() {
+            alert('Invoice berhasil disimpan!');
+            // Di aplikasi nyata, di sini akan ada kode untuk menyimpan data ke localStorage atau server
+        });
+        
+        // Buat invoice baru
+        document.getElementById('btnNewInvoice').addEventListener('click', function() {
+            if (confirm('Apakah Anda yakin ingin membuat invoice baru? Semua data yang belum disimpan akan hilang.')) {
+                // Reset form
+                document.getElementById('clientName').value = '';
+                document.getElementById('clientAddress').value = '';
+                document.getElementById('clientEmail').value = '';
+                document.getElementById('clientPhone').value = '';
+                document.getElementById('invoiceNumber').value = 'INV-' + new Date().getFullYear() + '-' + Math.floor(Math.random() * 1000);
+                document.getElementById('invoiceDate').valueAsDate = new Date();
+                
+                const dueDate = new Date();
+                dueDate.setDate(dueDate.getDate() + 30);
+                document.getElementById('dueDate').valueAsDate = dueDate;
+                
+                // Reset items
+                document.getElementById('itemsBody').innerHTML = '';
+                document.getElementById('btnAddItem').click();
+                
+                // Reset notes
+                document.getElementById('invoiceNotes').value = '';
+                
+                alert('Invoice baru telah dibuat!');
+            }
+        });
+        
+        // Cetak invoice
+        document.getElementById('btnPrint').addEventListener('click', function() {
+            window.print();
+        });
+        
+        // Unduh PDF (simulasi)
+        document.getElementById('btnDownload').addEventListener('click', function() {
+            alert('Fitur unduh PDF akan mengunduh file PDF invoice. Di aplikasi nyata, ini akan menghasilkan file PDF.');
+        });
+        
+        // Kirim email (simulasi)
+        document.getElementById('btnEmail').addEventListener('click', function() {
+            const clientEmail = document.getElementById('clientEmail').value;
+            if (clientEmail) {
+                alert(`Invoice akan dikirim ke ${clientEmail}. Di aplikasi nyata, ini akan mengirim email dengan lampiran invoice.`);
+            } else {
+                alert('Silakan masukkan email klien terlebih dahulu.');
+            }
+        });
+        
+        // Event listeners untuk input perubahan
+        document.querySelectorAll('.item-qty, .item-price').forEach(input => {
+            input.addEventListener('input', calculateItemTotal);
+        });
+        
+        document.querySelectorAll('#companyName, #companyAddress, #companyEmail, #companyPhone, #clientName, #clientAddress, #clientEmail, #clientPhone, #invoiceNumber, #invoiceDate, #dueDate, #invoiceNotes').forEach(input => {
+            input.addEventListener('input', updatePreview);
+        });
+        
+        // Inisialisasi
+        calculateItemTotal();
+    </script>
+</body>
+</html>
